@@ -131,6 +131,7 @@
 
     if (reducedMotion) return;
     canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return; // a finger here is scrolling, not playing
       const box = canvas.getBoundingClientRect();
       px = e.clientX - box.left;
       py = e.clientY - box.top;
@@ -159,12 +160,16 @@
     // Whole device pixels between dots, otherwise the grid shows uneven bands.
     const d = pixelRatio();
     const gap = Math.round(Math.max(2.5, w / 170) * d) / d;
+    // Phones show the portrait on its own, so frame it around the head instead of the shoulders.
+    const HEAD = 0.327; // centre of the head in the map, left to right
+    const zoom = matchMedia('(max-width: 760px)').matches ? 0.86 : 1;
+    const left = zoom < 1 ? HEAD - zoom / 2 : 0;
     const dots = [];
     for (let y = gap / 2; y < h; y += gap) {
       for (let x = gap / 2; x < w; x += gap) {
-        const light = lightAt(x / w, y / h);
+        const light = lightAt(left + (x / w) * zoom, (y / h) * zoom);
         if (light < 0.012) continue;
-        const u = clamp((x / w - 0.18) * 1.55); // blue to orange, left to right
+        const u = clamp((x / w - (zoom < 1 ? 0.42 : 0.18)) * (zoom < 1 ? 1.9 : 1.55)); // blue to orange, left to right
         const white = 0.5 * light * light; // highlights turn white
         const channel = (from, to) => Math.round((from + (to - from) * u) * (1 - white) + 255 * white);
         const alpha = Math.min(1, 0.16 + light * 1.15).toFixed(2);
