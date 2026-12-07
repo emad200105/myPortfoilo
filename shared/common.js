@@ -5,7 +5,6 @@ const PROFILE_LINKS = [
   ['Google Scholar', 'https://scholar.google.com/citations?user=Od_BTzMAAAAJ&hl=en'],
   ['GitHub', 'https://github.com/emad200105'],
   ['LinkedIn', 'https://www.linkedin.com/in/hasnatemad175/'],
-  ['LeetCode', 'https://leetcode.com/u/emad200105/'],
 ];
 
 // Real replies, copied from results/gemma4-e4b_20261103-1331.csv in the Nirbhor repo.

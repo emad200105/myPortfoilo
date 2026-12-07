@@ -43,7 +43,7 @@
       <canvas id="sky" aria-hidden="true"></canvas>
       <div class="cap">
         <h1>Md. Abu Hasnat</h1>
-        <p class="dim">I research how computers read: bent pages, handwriting, and the way Bangla and English mix.</p>
+        <p class="dim">I teach AI to read bent pages and to answer in Bangla. My first-author paper is under review at Array, an Elsevier journal.</p>
       </div>
     </header>
     <main>
@@ -96,16 +96,16 @@
         </div>
         <div class="pap" style="border-bottom:1px solid #262B3A">
           <h3>Navigating the Tech Landscape: Career Counseling for Aspiring Computer Scientists</h3>
-          <p class="dim">Second author. Springer LNNS, 2026. Suggests careers from academic records with 89% accuracy. <a href="https://doi.org/10.1007/978-981-96-8895-1_41">Read it</a></p>
+          <p class="dim">Second author. Published in Springer LNNS, 2026. <a href="https://doi.org/10.1007/978-981-96-8895-1_41">Read it</a></p>
         </div>
       </section>
       <section class="in sec" id="nirbhor">
         <h2>A language model that knows when to stop</h2>
         <div class="split">
           <div class="dim">
-            <p>Nirbhor answers bank questions in English, Bangla and Banglish on one offline computer. It replies from a single FAQ entry, checks its own numbers, and hands over to a person when it isn’t sure.</p>
-            <p>I compared four local models and read every reply by hand. Two tied on the automatic score, but reading showed one had turned 12% into “BDT 12”.</p>
-            <p>The final system got 40 of 40 test questions right. An online model 30 times larger got 30, because it answered ten Banglish questions in the wrong script or language.</p>
+            <p>Nirbhor answers bank questions in English, Bangla and Banglish on one offline computer. It got 40 of 40 test questions right. An online model 30 times larger got 30, because it answered ten Banglish questions in the wrong script or language.</p>
+            <p>It replies from a single FAQ entry, checks its own numbers, and hands over to a person when it isn’t sure.</p>
+            <p>I chose the model by reading every reply by hand. Two tied on the automatic score, but one had turned 12% into “BDT 12”.</p>
             <p><a href="https://github.com/emad200105/nirbhor-bank-offline-assistant">See the experiments</a></p>
           </div>
           <div>
@@ -117,15 +117,10 @@
       <section class="in">
         <h2 class="mid" style="margin-bottom:56px">Teaching computers to see Bangladesh</h2>
         <div class="vis">
+          <canvas data-word="কাচ্চি" aria-hidden="true"></canvas>
           <div>
-            <canvas data-word="ক খ গ" aria-hidden="true"></canvas>
-            <h3>Bangla handwriting</h3>
-            <p class="dim">Recognising handwritten Bangla characters with ResNet and EfficientNet.</p>
-          </div>
-          <div>
-            <canvas data-word="কাচ্চি" aria-hidden="true"></canvas>
-            <h3>Bangladeshi food</h3>
-            <p class="dim">In a team of four, I trained YOLOv8 to spot 24 local foods. It scored 92.8% mAP50 on 583 validation photos. Puri is its easiest food and fuska its hardest.</p>
+            <h3>24 local foods, found in real photos</h3>
+            <p class="dim">In a team of four, I trained YOLOv8 with a dataset of 5,800 images, from kacchi to tiler khaja. It scored 92.8% mAP50 on 583 validation photos.</p>
           </div>
         </div>
         <div class="shots">
@@ -136,27 +131,23 @@
         <p class="dim" style="margin-top:14px;font-size:15px">Real detections from the food model, with how sure it was of each.</p>
         <div class="open">
           <h3>Open source</h3>
-          <p class="dim">I have three merged pull requests in vidsearch, a tool that searches inside videos using plain English. I fixed a Windows crash, added six video formats, and expanded its automated tests to 15 combinations of Python version and operating system. <a href="https://github.com/Md-Sifat-Bin-Jibon/vidsearch/pulls?q=is%3Apr+author%3Aemad200105">See my pull requests</a></p>
+          <p class="dim">I contribute to vidsearch, which uses AI vision models to search inside videos in plain English. My three merged pull requests fixed a Windows crash and expanded its automated tests to 15 combinations of Python version and operating system. <a href="https://github.com/Md-Sifat-Bin-Jibon/vidsearch/pulls?q=is%3Apr+author%3Aemad200105">See my pull requests</a></p>
         </div>
-        <p class="dim" style="max-width:46em">I’ve also built software for students: <a href="https://github.com/euqitaa/campuslynk_alpha">CampusLynk</a>, <a href="https://github.com/euqitaa/Resuto">Resuto</a> and <a href="https://github.com/euqitaa/Auxi">Auxi</a>.</p>
       </section>
       <section class="in sec who" id="about">
         <canvas id="face" role="img" aria-label="Portrait of Md. Abu Hasnat made of points of light"></canvas>
         <div class="dim">
           <h2 style="color:#fff">I’m Hasnat, from Dhaka</h2>
-          <p>I graduated in computer science from United International University in June 2026, with a 3.92 CGPA and merit scholarships for most of my tuition.</p>
+          <p>I graduated in computer science from United International University in June 2026 with a 3.92 CGPA. I’ll receive Summa Cum Laude at convocation.</p>
           <p>I was also an undergraduate teaching assistant, helping more than 35 students debug their code one to one.</p>
-          <p>I’ll receive Summa Cum Laude at convocation. I also placed 3rd in the university’s Kaggle machine learning competition and have solved more than 200 LeetCode problems.</p>
           <p>I want to keep working on document vision and on language models people can trust.</p>
           <dl class="skills">
-            <dt>AI and research</dt>
-            <dd>Python, PyTorch, Keras, OpenCV, YOLOv8, scikit-learn, Tesseract OCR, RAG, local LLMs with Ollama</dd>
-            <dt>Research methods</dt>
-            <dd>Ablation studies, statistical testing, benchmark evaluation, LaTeX</dd>
+            <dt>AI</dt>
+            <dd>Python, PyTorch, OpenCV, YOLOv8, RAG, local LLMs with Ollama</dd>
+            <dt>Research</dt>
+            <dd>Ablation studies, statistical testing, benchmark evaluation</dd>
             <dt>Software</dt>
-            <dd>JavaScript, React, Node.js, Express.js, FastAPI, REST APIs, PHP, Java, C++</dd>
-            <dt>Data and tools</dt>
-            <dd>PostgreSQL, MySQL, MongoDB, Docker, Git, Linux, JUnit, Postman</dd>
+            <dd>FastAPI, React, Node.js, SQL, Java, C++, Docker, Linux</dd>
           </dl>
         </div>
       </section>
@@ -177,10 +168,10 @@
     <template id="app-about">
       <img src="img/photo.jpg" alt="Md. Abu Hasnat outdoors at dusk" style="width:100%;height:130px;object-fit:cover;object-position:50% 22%;border-radius:8px;flex:none">
       <h1>Hi, I’m Hasnat</h1>
-      <p>I research how computers read: bent pages, handwriting, and the way Bangla and English mix. <a data-cv href="Md_Abu_Hasnat_CV.pdf">Open my CV</a></p>
+      <p>I teach AI to read bent pages and to answer in Bangla. My first-author paper is under review at Array, an Elsevier journal. <a data-cv href="Md_Abu_Hasnat_CV.pdf">Open my CV</a></p>
       <p>Computer science graduate, United International University, Dhaka, 2026. CGPA 3.92, with Summa Cum Laude to be conferred at convocation.</p>
-      <p>Former teaching assistant. 3rd in the university’s Kaggle competition. 200+ LeetCode problems.</p>
-      <p><b>Skills:</b> Python, PyTorch, OpenCV, RAG, ablation studies, statistical testing, JavaScript, React, Node.js, FastAPI, Java, SQL, Docker</p>
+      <p>Former undergraduate teaching assistant to more than 35 students.</p>
+      <p><b>Skills:</b> Python, PyTorch, OpenCV, YOLOv8, RAG, ablation studies, statistical testing, FastAPI, React, SQL, Docker</p>
     </template>
     <template id="app-research">
       <p class="lead">Teaching a model to flatten bent pages without bending the text</p>
@@ -220,11 +211,6 @@
           <p>Offline answers in English, Bangla and Banglish. Four local models compared.</p>
         </div>
       </div>
-      <div class="card" style="--c:#FFD84D"><span lang="bn" style="font-size:60px">ক</span>
-        <div><b>Bangla handwriting</b>
-          <p>Recognising handwritten characters with ResNet and EfficientNet.</p>
-        </div>
-      </div>
       <div class="card" style="--c:#FFB3D1"><span lang="bn">কাচ্চি</span>
         <div><b>Bangladeshi food detection</b>
           <p>A YOLOv8 model for 24 local foods, built in a team of four. 92.8% mAP50.</p>
@@ -237,10 +223,9 @@
       </div>
       <div class="card" style="--c:#9DBDFF"><span><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M6 8v8M18 16V9q0-4-5-4M15 2l-3 3 3 3"/></svg></span>
         <div><b><a href="https://github.com/Md-Sifat-Bin-Jibon/vidsearch/pulls?q=is%3Apr+author%3Aemad200105">Open source</a></b>
-          <p>Three merged pull requests in vidsearch, which searches videos in plain English.</p>
+          <p>Three merged pull requests in vidsearch, an AI tool for searching videos.</p>
         </div>
       </div>
-      <p style="font-size:15px">Also built for students: <a href="https://github.com/euqitaa/campuslynk_alpha">CampusLynk</a>, <a href="https://github.com/euqitaa/Resuto">Resuto</a> and <a href="https://github.com/euqitaa/Auxi">Auxi</a>.</p>
     </template>
     <template id="app-mail">
       <p>I’m looking for AI research and engineering roles.</p><a href="mailto:emad200105@gmail.com" style="font-size:22px;font-weight:700;overflow-wrap:anywhere">emad200105@gmail.com</a>

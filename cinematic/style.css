@@ -397,7 +397,8 @@ input {
 .vis {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 56px clamp(40px,6vw,90px);
+  gap: 32px clamp(40px,6vw,90px);
+  align-items: center;
 }
 
 .vis canvas {
