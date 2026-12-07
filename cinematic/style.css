@@ -436,6 +436,25 @@ input {
   max-width: 29em;
 }
 
+.skills {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 24px;
+  margin: 28px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid #262B3A;
+  max-width: 36em;
+  font-size: 16px;
+}
+
+.skills dt {
+  color: #fff;
+}
+
+.skills dd {
+  margin: 0;
+}
+
 footer {
   padding-block: clamp(80px,10vw,150px) 56px;
 }
@@ -491,6 +510,13 @@ footer {
   .who canvas {
     order: 2;
   }
+  .skills {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .skills dd {
+    margin-bottom: 12px;
+  }
   nav {
     left: 0;
     gap: 20px;
@@ -504,4 +530,64 @@ canvas {
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Food detections: all three photos share one height, whatever their shape. */
+.shots {
+  display: flex;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.shots figure {
+  position: relative;
+  flex: var(--ratio) 1 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.hit {
+  position: absolute;
+  border: 2px solid #FF9A5C;
+}
+
+.hit b {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 2px 8px;
+  background: #FF9A5C;
+  color: #05060A;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Label under the box, so it doesn't cover the food above it. */
+.hit.low b {
+  top: 100%;
+  bottom: auto;
+}
+
+@media (max-width: 760px) {
+  .shots {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .shots .khaja, .shots .puri {
+    flex: 1 1 calc(50% - 5px);
+  }
+  .shots .kacchi {
+    flex: 1 1 100%;
+  }
+  .hit b {
+    padding: 1px 5px;
+    font-size: 13px;
+  }
 }

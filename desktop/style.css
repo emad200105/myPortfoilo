@@ -477,3 +477,33 @@ figcaption i {
     display: none;
   }
 }
+
+/* Food detections in the Projects window. */
+.shots {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.shots figure {
+  position: relative;
+  flex: var(--ratio) 1 0;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid #14161A;
+  border-radius: 8px;
+}
+
+.hit {
+  position: absolute;
+  border: 2px solid #FFD84D;
+}
+
+/* The thumbnails are too small for readable labels. */
+.hit b {
+  display: none;
+}

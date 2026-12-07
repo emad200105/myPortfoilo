@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Md. Abu Hasnat | AI researcher and engineer</title>
   <meta name="description" content="Md. Abu Hasnat researches document vision and reliable language models for Bangla and English. Computer science graduate, Dhaka.">
+  <!-- The site has two addresses. This is the one search engines should list. -->
+  <link rel="canonical" href="https://abuhasnat.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Md. Abu Hasnat">
   <meta property="og:description" content="Md. Abu Hasnat researches document vision and reliable language models for Bangla and English. Computer science graduate, Dhaka.">
@@ -123,9 +125,15 @@
           <div>
             <canvas data-word="কাচ্চি" aria-hidden="true"></canvas>
             <h3>Bangladeshi food</h3>
-            <p class="dim">A YOLOv8 detector for 19 dishes, trained on a custom dataset.</p>
+            <p class="dim">In a team of four, I trained YOLOv8 to spot 24 local foods. It scored 92.8% mAP50 on 583 validation photos. Puri is its easiest food and fuska its hardest.</p>
           </div>
         </div>
+        <div class="shots">
+          <figure class="khaja" style="--ratio:1.333"><img src="img/food/khaja.webp" alt="Tiler khaja held in a hand, with the model’s box around it" width="900" height="675" loading="lazy"><span class="hit" style="left:8.6%;top:24.1%;width:65.0%;height:50.9%"><b>tiler khaja 95%</b></span></figure>
+          <figure class="puri" style="--ratio:1.333"><img src="img/food/puri.webp" alt="Two puris on a plate, each with the model’s box around it" width="900" height="675" loading="lazy"><span class="hit" style="left:48.6%;top:17.7%;width:24.1%;height:28.7%"><b>puri 96%</b></span><span class="hit low" style="left:35.3%;top:44.5%;width:25.5%;height:32.7%"><b>puri 97%</b></span></figure>
+          <figure class="kacchi" style="--ratio:0.838"><img src="img/food/kacchi.webp" alt="A plate of kacchi with the model’s box around it" width="800" height="955" loading="lazy"><span class="hit" style="left:0.1%;top:9.4%;width:94.6%;height:78.1%"><b>kacchi 92%</b></span></figure>
+        </div>
+        <p class="dim" style="margin-top:14px;font-size:15px">Real detections from the food model, with how sure it was of each.</p>
         <p class="dim" style="margin-top:64px;max-width:46em">I’ve also built software for students: <a href="https://github.com/euqitaa/campuslynk_alpha">CampusLynk</a>, <a href="https://github.com/euqitaa/Resuto">Resuto</a> and <a href="https://github.com/euqitaa/Auxi">Auxi</a>.</p>
       </section>
       <section class="in sec who" id="about">
@@ -134,7 +142,16 @@
           <h2 style="color:#fff">I’m Hasnat, from Dhaka</h2>
           <p>I graduated in computer science from United International University in June 2026, with a 3.92 CGPA and merit scholarships for most of my tuition.</p>
           <p>I was also an undergraduate teaching assistant, helping more than 35 students debug their code one to one.</p>
+          <p>I’ll receive Summa Cum Laude at convocation. I also placed 3rd in the university’s Kaggle machine learning competition and have solved more than 200 LeetCode problems.</p>
           <p>I want to keep working on document vision and on language models people can trust.</p>
+          <dl class="skills">
+            <dt>AI and research</dt>
+            <dd>Python, PyTorch, OpenCV, YOLOv8, scikit-learn, RAG, local LLMs with Ollama</dd>
+            <dt>Software</dt>
+            <dd>JavaScript, React, Node.js, FastAPI, PHP, Java, C++</dd>
+            <dt>Data and tools</dt>
+            <dd>PostgreSQL, MySQL, MongoDB, Docker, Git, Linux</dd>
+          </dl>
         </div>
       </section>
     </main>
@@ -152,11 +169,12 @@
     <main id="desk"></main>
     <nav class="dock" aria-label="Apps" id="dock"></nav>
     <template id="app-about">
-      <img src="img/photo.jpg" alt="Md. Abu Hasnat outdoors at dusk" style="width:100%;height:170px;object-fit:cover;object-position:50% 22%;border-radius:8px;flex:none">
+      <img src="img/photo.jpg" alt="Md. Abu Hasnat outdoors at dusk" style="width:100%;height:130px;object-fit:cover;object-position:50% 22%;border-radius:8px;flex:none">
       <h1>Hi, I’m Hasnat</h1>
-      <p>I research how computers read: bent pages, handwriting, and the way Bangla and English mix.</p>
-      <p>Computer science graduate, United International University, Dhaka, 2026. CGPA 3.92. Former undergraduate teaching assistant.</p>
-      <p><a data-cv href="Md_Abu_Hasnat_CV.pdf">Open my CV</a></p>
+      <p>I research how computers read: bent pages, handwriting, and the way Bangla and English mix. <a data-cv href="Md_Abu_Hasnat_CV.pdf">Open my CV</a></p>
+      <p>Computer science graduate, United International University, Dhaka, 2026. CGPA 3.92, with Summa Cum Laude to be conferred at convocation.</p>
+      <p>Former teaching assistant. 3rd in the university’s Kaggle competition. 200+ LeetCode problems.</p>
+      <p><b>Skills:</b> Python, PyTorch, OpenCV, RAG, JavaScript, React, Node.js, FastAPI, Java, SQL, Docker</p>
     </template>
     <template id="app-research">
       <p class="lead">Teaching a model to flatten bent pages without bending the text</p>
@@ -203,8 +221,13 @@
       </div>
       <div class="card" style="--c:#FFB3D1"><span lang="bn">কাচ্চি</span>
         <div><b>Bangladeshi food detection</b>
-          <p>A YOLOv8 detector for 19 dishes, trained on a custom dataset.</p>
+          <p>A YOLOv8 model for 24 local foods, built in a team of four. 92.8% mAP50.</p>
         </div>
+      </div>
+      <div class="shots">
+        <figure class="khaja" style="--ratio:1.333"><img src="img/food/khaja.webp" alt="Tiler khaja held in a hand, with the model’s box around it" width="900" height="675" loading="lazy"><span class="hit" style="left:8.6%;top:24.1%;width:65.0%;height:50.9%"><b>tiler khaja 95%</b></span></figure>
+        <figure class="puri" style="--ratio:1.333"><img src="img/food/puri.webp" alt="Two puris on a plate, each with the model’s box around it" width="900" height="675" loading="lazy"><span class="hit" style="left:48.6%;top:17.7%;width:24.1%;height:28.7%"><b>puri 96%</b></span><span class="hit low" style="left:35.3%;top:44.5%;width:25.5%;height:32.7%"><b>puri 97%</b></span></figure>
+        <figure class="kacchi" style="--ratio:0.838"><img src="img/food/kacchi.webp" alt="A plate of kacchi with the model’s box around it" width="800" height="955" loading="lazy"><span class="hit" style="left:0.1%;top:9.4%;width:94.6%;height:78.1%"><b>kacchi 92%</b></span></figure>
       </div>
       <p style="font-size:15px">Also built for students: <a href="https://github.com/euqitaa/campuslynk_alpha">CampusLynk</a>, <a href="https://github.com/euqitaa/Resuto">Resuto</a> and <a href="https://github.com/euqitaa/Auxi">Auxi</a>.</p>
     </template>
@@ -220,6 +243,14 @@
     const scripts = ['shared/common.js', `${look}/script.js`];
     if (look === 'cinematic') scripts.unshift('cinematic/data.js');
     document.write(scripts.map((src) => `<script src="${src}"><\/script>`).join(''));
+
+    // Visitor stats from Vercel Web Analytics, which uses no cookies. Skipped when testing on your computer.
+    if (location.protocol === 'https:') {
+      const stats = document.createElement('script');
+      stats.src = '/_vercel/insights/script.js';
+      stats.defer = true;
+      document.head.append(stats);
+    }
   </script>
 </body>
 </html>
