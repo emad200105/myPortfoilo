@@ -497,3 +497,11 @@ footer {
     justify-content: space-between;
   }
 }
+
+/* A long press plays with the dots, so it must not select text or open a menu. */
+canvas {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}

@@ -91,15 +91,41 @@
     let px = AWAY;
     let py = AWAY;
 
-    function paint() {
-      let moving = px !== AWAY;
+    let dirty = null; // area touched in the last frame
+
+    function drawDot(dot) {
+      ctx.fillStyle = dot.color;
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, dot.r, 0, 7);
+      ctx.fill();
+    }
+
+    function drawAll() {
       ctx.clearRect(0, 0, w, h);
+      dots.forEach(drawDot);
+    }
+
+    // Only the area with moving dots is redrawn, which keeps slow phones smooth.
+    function paint() {
+      const reach = (w > 400 ? 70 : 52) ** 2; // how far the pointer pushes, squared
+      let area = null;
+      const include = (x, y) => {
+        if (!area) area = [x, y, x, y];
+        if (x < area[0]) area[0] = x;
+        if (y < area[1]) area[1] = y;
+        if (x > area[2]) area[2] = x;
+        if (y > area[3]) area[3] = y;
+      };
+
       for (const dot of dots) {
         const dx = dot.x - px;
         const dy = dot.y - py;
         const distance = dx * dx + dy * dy;
-        if (distance < 4900) {
-          const push = ((1 - distance / 4900) * 3) / Math.sqrt(distance + 1);
+        const near = distance < reach;
+        if (!near && !dot.moving) continue;
+        include(dot.x, dot.y);
+        if (near) {
+          const push = ((1 - distance / reach) * 3) / Math.sqrt(distance + 1);
           dot.vx += dx * push;
           dot.vy += dy * push;
         }
@@ -107,13 +133,46 @@
         dot.vy = (dot.vy + (dot.homeY - dot.y) * 0.05) * 0.82;
         dot.x += dot.vx;
         dot.y += dot.vy;
-        if (Math.abs(dot.vx) + Math.abs(dot.vy) > 0.04) moving = true;
-        ctx.fillStyle = dot.color;
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, dot.r, 0, 7);
-        ctx.fill();
+        const offset = Math.abs(dot.homeX - dot.x) + Math.abs(dot.homeY - dot.y);
+        dot.moving = near || offset + Math.abs(dot.vx) + Math.abs(dot.vy) > 0.06;
+        if (!dot.moving) {
+          dot.x = dot.homeX;
+          dot.y = dot.homeY;
+          dot.vx = dot.vy = 0;
+        }
+        include(dot.x, dot.y);
       }
-      request = moving ? requestAnimationFrame(paint) : 0;
+
+      const now = area;
+      if (dirty) {
+        include(dirty[0], dirty[1]);
+        include(dirty[2], dirty[3]);
+      }
+      dirty = now;
+      if (area) {
+        const d = pixelRatio();
+        const pad = 6; // wider than any dot
+        const [left, top] = [area[0] - pad, area[1] - pad];
+        const [right, bottom] = [area[2] + pad, area[3] + pad];
+        // Cut along whole device pixels, otherwise faint lines stay behind.
+        const x = Math.floor(left * d);
+        const y = Math.floor(top * d);
+        const box = [x, y, Math.ceil(right * d) - x, Math.ceil(bottom * d) - y];
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.beginPath();
+        ctx.rect(...box);
+        ctx.clip();
+        ctx.clearRect(...box);
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        for (const dot of dots) {
+          if (dot.x > left - pad && dot.x < right + pad && dot.y > top - pad && dot.y < bottom + pad) drawDot(dot);
+        }
+        ctx.restore();
+      } else if (px === AWAY) {
+        drawAll(); // everything is back in place
+      }
+      request = area || px !== AWAY ? requestAnimationFrame(paint) : 0;
     }
 
     const resize = new ResizeObserver(() => {
@@ -124,22 +183,80 @@
       canvas.height = h * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
       dots = makeDots(w, h).map((dot) => ({ ...dot, homeX: dot.x, homeY: dot.y, vx: 0, vy: 0 }));
-      cancelAnimationFrame(request);
-      paint();
+      dirty = null;
+      drawAll();
     });
     resize.observe(canvas);
 
     if (reducedMotion) return;
-    canvas.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return; // a finger here is scrolling, not playing
+
+    function pushAt(point) {
       const box = canvas.getBoundingClientRect();
-      px = e.clientX - box.left;
-      py = e.clientY - box.top;
+      px = point.clientX - box.left;
+      py = point.clientY - box.top;
       if (!request) paint();
-    });
-    canvas.addEventListener('pointerleave', () => {
+    }
+    function release() {
       px = py = AWAY;
+    }
+    canvas.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch') pushAt(e);
     });
+    canvas.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'touch') release();
+    });
+    setupTouch(canvas, pushAt, release);
+  }
+
+  // These pictures fill most of a phone's width, so a touch has to mean two things:
+  // a quick swipe up or down scrolls the page, while dragging sideways or pressing
+  // for a moment plays with the dots.
+  function setupTouch(canvas, pushAt, release) {
+    const HOLD = 160; // milliseconds
+    let mode = 'idle'; // idle, waiting, playing or scrolling
+    let first, timer;
+
+    function play(touch) {
+      clearTimeout(timer);
+      mode = 'playing';
+      pushAt(touch);
+    }
+    function stop() {
+      clearTimeout(timer);
+      mode = 'idle';
+      release();
+    }
+    canvas.addEventListener(
+      'touchstart',
+      (e) => {
+        stop();
+        if (e.touches.length > 1) return;
+        first = e.touches[0];
+        mode = 'waiting';
+        timer = setTimeout(() => play(first), HOLD);
+      },
+      { passive: true },
+    );
+    canvas.addEventListener(
+      'touchmove',
+      (e) => {
+        const touch = e.touches[0];
+        if (mode === 'waiting') {
+          const sideways = Math.abs(touch.clientX - first.clientX) > Math.abs(touch.clientY - first.clientY);
+          if (sideways) play(touch);
+          else {
+            clearTimeout(timer);
+            mode = 'scrolling';
+          }
+        }
+        if (mode !== 'playing' || !e.cancelable) return;
+        e.preventDefault(); // keep the page still while playing
+        pushAt(touch);
+      },
+      { passive: false },
+    );
+    canvas.addEventListener('touchend', stop);
+    canvas.addEventListener('touchcancel', stop);
   }
 
   const LEVELS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
