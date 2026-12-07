@@ -178,6 +178,10 @@ document.addEventListener('DOMContentLoaded', () => {
   each('[data-links]', (el) => {
     el.innerHTML = PROFILE_LINKS.map(([name, url]) => `<a href="${url}">${name}</a>`).join('');
   });
+  // Point every CV link at the one chosen in config.js. A misspelled name keeps the research CV.
+  const cv = window.CV_FILES[window.CV];
+  if (cv) each('a[data-cv]', (a) => (a.href = cv));
+  else console.warn(`config.js: there is no CV called "${window.CV}"`);
   each('a[href^="http"], a[href$=".pdf"]', (a) => {
     a.target = '_blank';
     a.rel = 'noopener';
