@@ -226,6 +226,7 @@
   let mouseY = AWAY;
   let visible = true;
   let start = 0;
+  let nameBox = null; // area covered by the letters
 
   // Random points inside the letters, one per particle.
   function nameTargets(text, font, count) {
@@ -253,6 +254,12 @@
     ctx.setTransform(d, 0, 0, d, 0, 0);
     const count = W > 800 ? 9100 : 3900;
     names = [nameTargets('হাসনাত', "'Noto Sans Bengali'", count), nameTargets('Hasnat', "'Space Grotesk'", count)];
+    const xs = names.flat().map(([x]) => x);
+    const ys = names.flat().map(([, y]) => y);
+    const range = (list) => list.reduce(([min, max], v) => [Math.min(min, v), Math.max(max, v)], [Infinity, -Infinity]);
+    const [left, right] = range(xs);
+    const [top, bottom] = range(ys);
+    nameBox = { left, right, top, bottom };
     if (particles.length !== count) {
       particles = names[0].map(([x, y], i) => ({
         x: x + (Math.random() - 0.5) * 6,
@@ -273,6 +280,7 @@
     const wave = cycle > 12400 || (cycle > 5400 && cycle < 7000);
     const targets = names[cycle > 6200 ? 1 : 0];
     const k = time / 1500;
+    const reach = (W > 800 ? 95 : 56) ** 2; // how far the pointer pushes, squared
     ctx.clearRect(0, 0, W, H);
     if (!targets) return;
 
@@ -299,8 +307,8 @@
         const dx = p.x - mouseX;
         const dy = p.y - mouseY;
         const distance = dx * dx + dy * dy;
-        if (distance < 9000) {
-          const push = ((1 - distance / 9000) * 2.6) / Math.sqrt(distance + 1);
+        if (distance < reach) {
+          const push = ((1 - distance / reach) * 2.6) / Math.sqrt(distance + 1);
           p.vx += dx * push;
           p.vy += dy * push;
         }
@@ -320,14 +328,33 @@
     requestAnimationFrame(loop);
   }
 
-  sky.addEventListener('pointermove', (e) => {
+  function followPointer(e) {
     const box = sky.getBoundingClientRect();
     mouseX = e.clientX - box.left;
     mouseY = e.clientY - box.top;
-  });
+  }
+  sky.addEventListener('pointerdown', followPointer);
+  sky.addEventListener('pointermove', followPointer);
   sky.addEventListener('pointerleave', () => {
     mouseX = mouseY = AWAY;
   });
+
+  // On phones the browser treats a drag as scrolling and cancels it after a moment.
+  // A touch that starts on the name plays with the lights; anywhere else still scrolls.
+  sky.addEventListener(
+    'touchstart',
+    (e) => {
+      if (reducedMotion || !nameBox || e.touches.length > 1) return;
+      const box = sky.getBoundingClientRect();
+      const x = e.touches[0].clientX - box.left;
+      const y = e.touches[0].clientY - box.top;
+      const margin = 14;
+      const onName =
+        x > nameBox.left - margin && x < nameBox.right + margin && y > nameBox.top - margin && y < nameBox.bottom + margin;
+      if (onName) e.preventDefault();
+    },
+    { passive: false },
+  );
   const skyVisibility = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
   });
