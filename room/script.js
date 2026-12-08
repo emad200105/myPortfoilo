@@ -368,7 +368,6 @@
     sun = new T.DirectionalLight('#FFE9C4', 0.62),
     glow = new T.PointLight('#FFC56B', 0, 9, 1.6),
     blue = new T.PointLight('#6FD3D8', 0, 6, 1.8);
-  sun.position.set(7, 11, 8);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0006;
@@ -461,6 +460,9 @@
     mix += ((night ? 1 : 0) - mix) * 0.05;
     yaw += (ty + (drag || reducedMotion ? 0 : Math.sin(t * 0.35) * 0.07) - yaw) * 0.08;
     pitch += (tp - pitch) * 0.08;
+    // The sun stays still for the viewer, so turning the room makes the shadows sweep around.
+    const sunAngle = yaw - 0.5;
+    sun.position.set(Math.sin(sunAngle) * 10.6, 11, Math.cos(sunAngle) * 10.6);
     sky.color.copy(day).lerp(dark, mix);
     sky.intensity = 0.62 - mix * 0.34;
     sun.color.copy(sunDay).lerp(moon, mix);
@@ -503,7 +505,7 @@
       const x = rest[i * 3],
         z = rest[i * 3 + 2];
       p.array[i * 3 + 1] =
-        curl * (0.1 + Math.sin(x * 6.5 + z * 1.6 + t * 0.6) * 0.085 + Math.sin(z * 4.5 - x * 2) * 0.05);
+        curl * (0.16 + Math.sin(x * 6.5 + z * 1.6 + t * 0.6) * 0.085 + Math.sin(z * 4.5 - x * 2) * 0.05);
     }
     p.needsUpdate = true;
     sheet.computeVertexNormals();
