@@ -3,7 +3,7 @@
 //   desktop    blue, with windows you can drag
 //   street     pixel-art game on a rainy Dhaka street
 //   room       3D room you can turn around
-window.LOOK = 'room';
+window.LOOK = 'cinematic';
 
 // Which CV do visitors get? Use one of the names in the list below.
 window.CV = 'research';
