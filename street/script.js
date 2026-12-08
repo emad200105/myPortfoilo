@@ -373,9 +373,13 @@
     wires();
     SHOPS.forEach((s) => shop(s, t));
     rickshaw(((t / 22) % (END + 200)) - 100 - cam, t, false);
+    const foreground = () => {
+      hero(t);
+      rickshaw(END + 100 - ((t / 15 + 500) % (END + 500)) - cam, t, true);
+    };
+    foreground(); // drawn once so the wet road can mirror it, then again on top of the road
     ground(t);
-    hero(t);
-    rickshaw(END + 100 - ((t / 15 + 500) % (END + 500)) - cam * 1.0, t, true);
+    foreground();
     if (!reducedMotion)
       for (let i = 0; i < 70; i++) {
         const x = (rnd(i) * W * 1.3 - (t / 14) * (1 + rnd(i + 3)) * 0.3 - cam * 0.6) % W,

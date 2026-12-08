@@ -257,12 +257,6 @@
   box(0.24, 0.14, 0.18, '#6B3518', 0.06, 0.35, -0.04, dish).rotation.set(0.2, 0.6, 0.1);
   box(0.17, 0.12, 0.15, '#7C3F1D', -0.15, 0.31, 0.13, dish).rotation.set(0.1, 1.2, 0.2);
   put(new T.SphereGeometry(0.1, 18, 14), '#FFFBEF', 0.2, 0.28, 0.2, dish).scale.set(1, 0.8, 1.25);
-  const frame = new T.LineSegments(
-    new T.EdgesGeometry(new T.BoxGeometry(1.4, 0.62, 1.4)),
-    new T.LineBasicMaterial({ color: '#FFD166' }),
-  );
-  frame.position.y = 0.3;
-  dish.add(frame);
   // shelf with books, plant and toy rickshaw
   box(2.2, 0.1, 0.55, '#F0C88C', 2.6, 3.1, -3.75);
   let bx = 1.65;
@@ -513,8 +507,6 @@
     }
     p.needsUpdate = true;
     sheet.computeVertexNormals();
-    frame.rotation.y = Math.sin(t) * 0.04;
-    frame.material.color.set(Math.sin(t * 4) > -0.7 ? '#FFD166' : '#F2643D');
     if (hot && !drag) {
       hot.getWorldPosition(v);
       v.y += hot.userData.id === 'contact' ? 2.3 : hot.userData.id === 'nirbhor' ? 1.9 : 1;
