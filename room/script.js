@@ -16,8 +16,6 @@
   gl.shadowMap.enabled = true;
   gl.shadowMap.type = T.PCFSoftShadowMap;
   gl.outputEncoding = T.sRGBEncoding;
-  gl.toneMapping = T.ACESFilmicToneMapping;
-  gl.toneMappingExposure = 1.12;
   const scene = new T.Scene(),
     cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 100),
     room = new T.Group();
@@ -49,6 +47,13 @@
     t.encoding = T.sRGBEncoding;
     t.anisotropy = 8;
     return t;
+  };
+  // Pictures keep their own colours instead of being bleached by the room's lights.
+  const photos = [];
+  const photo = (map) => {
+    const m = new T.MeshBasicMaterial({ map });
+    photos.push(m);
+    return m;
   };
   const things = [],
     thing = (id, label, x, y, z) => {
@@ -178,22 +183,14 @@
   // portrait: about
   const pic = thing('about', 'About me', 0.15, 3.35, -3.95);
   box(1.16, 1.42, 0.09, '#FFD166', 0, 0, 0, pic);
-  put(
-    new T.PlaneGeometry(1, 1.25),
-    new T.MeshStandardMaterial({ map: tex(TEX.face), roughness: 0.6 }),
-    0,
-    0,
-    0.05,
-    pic,
-    false,
-  );
+  put(new T.PlaneGeometry(1, 1.25), photo(tex(TEX.face)), 0, 0, 0.05, pic, false);
   // git poster: open source
   const git = thing('open', 'Open source', -1.75, 3.75, -3.97);
   box(1.5, 1, 0.05, '#FFF4DF', 0, 0, 0, git);
   put(
     new T.PlaneGeometry(1.4, 0.9),
-    new T.MeshStandardMaterial({
-      map: drawn(560, 360, (c) => {
+    photo(
+      drawn(560, 360, (c) => {
         c.fillStyle = '#FFF4DF';
         c.fillRect(0, 0, 560, 360);
         c.lineWidth = 16;
@@ -227,7 +224,7 @@
         c.textAlign = 'center';
         c.fillText('3 merged', 280, 300);
       }),
-    }),
+    ),
     0,
     0,
     0.03,
@@ -305,18 +302,55 @@
     l.rotation.set(0.5 * Math.sin(i), i * 2.4, 0.6);
   }
   // letterbox: contact
-  const post = thing('contact', 'Email me', -3.2, 0, 2.75);
-  box(0.12, 1.1, 0.12, '#8C5230', 0, 0.55, 0, post);
-  box(0.62, 0.5, 0.85, '#D7263D', 0, 1.3, 0, post);
-  const top = put(new T.CylinderGeometry(0.31, 0.31, 0.85, 24, 1, false, 0, Math.PI), '#D7263D', 0, 1.55, 0, post);
-  top.rotation.set(Math.PI / 2, 0, Math.PI / 2);
+  const post = thing('contact', 'Email me', -3.1, 0, 2.6);
+  // Flat bottom, straight sides, round top.
+  const arch = (w, h) => {
+    const a = new T.Shape();
+    a.moveTo(-w, 0);
+    a.lineTo(w, 0);
+    a.lineTo(w, h);
+    a.absarc(0, h, w, 0, Math.PI, false);
+    a.lineTo(-w, 0);
+    return a;
+  };
+  const solid = (shape, depth) => new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 28 });
+  box(0.16, 1.15, 0.16, '#8C5230', 0, 0.57, 0, post);
+  box(0.5, 0.08, 0.7, '#8C5230', 0, 1.14, 0, post);
+  put(solid(arch(0.33, 0.32), 1.05), '#D7263D', 0, 1.18, -0.52, post);
+  put(solid(arch(0.27, 0.32), 0.01), '#4A0E1B', 0, 1.23, 0.525, post);
+  // the door hangs open at the front
+  const door = put(solid(arch(0.33, 0.32), 0.05), '#B51C31', 0, 1.18, 0.53, post);
+  door.rotation.x = 1.95;
+  // letters slide out when you point at the box
   const mail = new T.Group();
-  mail.position.set(0.1, 1.55, 0.5);
+  mail.position.set(0, 1.4, 0.45);
   post.add(mail);
-  box(0.03, 0.34, 0.5, '#FFF4DF', 0, 0, 0, mail);
-  box(0.035, 0.1, 0.1, '#F2643D', 0.004, 0.04, 0, mail);
-  box(0.05, 0.36, 0.05, '#FFD166', 0.34, 1.6, -0.3, post);
-  box(0.05, 0.14, 0.24, '#FFD166', 0.34, 1.75, -0.2, post);
+  const letter = drawn(256, 168, (c) => {
+    c.fillStyle = '#FFF4DF';
+    c.fillRect(0, 0, 256, 168);
+    c.strokeStyle = '#D9B98C';
+    c.lineWidth = 7;
+    c.strokeRect(3, 3, 250, 162);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(128, 98);
+    c.lineTo(256, 0);
+    c.stroke();
+    c.fillStyle = '#F2643D';
+    c.beginPath();
+    c.arc(128, 94, 24, 0, 7);
+    c.fill();
+  });
+  [
+    [-0.03, 0.05, 0.12],
+    [0.03, -0.02, -0.08],
+  ].forEach(([x, y, tilt], i) => {
+    const e = put(new T.BoxGeometry(0.44, 0.3, 0.025), mat('#ffffff', { map: letter }), x, y, 0.06 + i * 0.07, mail);
+    e.rotation.set(-0.25, 0, tilt);
+  });
+  // flag
+  box(0.05, 0.75, 0.07, '#FFD166', 0.36, 1.8, -0.25, post);
+  box(0.05, 0.26, 0.36, '#FFD166', 0.36, 2.05, -0.1, post);
   // standing fan
   cyl(0.34, 0.38, 0.07, '#FFF4DF', 3.35, 0.07, -1.55);
   cyl(0.04, 0.04, 1.9, '#FFF4DF', 3.35, 1, -1.55);
@@ -336,8 +370,8 @@
   }
   cyl(0.09, 0.09, 0.2, '#F2643D', 0, 0, 0, head).rotation.x = Math.PI / 2;
   // light
-  const sky = new T.HemisphereLight('#FFF1D6', '#B5653A', 1.05),
-    sun = new T.DirectionalLight('#FFE0A8', 2.7),
+  const sky = new T.HemisphereLight('#FFF6E6', '#C98A5E', 0.62),
+    sun = new T.DirectionalLight('#FFE9C4', 0.62),
     glow = new T.PointLight('#FFC56B', 0, 9, 1.6),
     blue = new T.PointLight('#6FD3D8', 0, 6, 1.8);
   sun.position.set(7, 11, 8);
@@ -434,11 +468,12 @@
     yaw += (ty + (drag || reducedMotion ? 0 : Math.sin(t * 0.35) * 0.07) - yaw) * 0.08;
     pitch += (tp - pitch) * 0.08;
     sky.color.copy(day).lerp(dark, mix);
-    sky.intensity = 1.05 - mix * 0.55;
+    sky.intensity = 0.62 - mix * 0.34;
     sun.color.copy(sunDay).lerp(moon, mix);
-    sun.intensity = 2.7 - mix * 2;
-    glow.intensity = mix * 5;
-    blue.intensity = mix * 2;
+    sun.intensity = 0.62 - mix * 0.46;
+    glow.intensity = mix * 1.6;
+    blue.intensity = mix * 0.5;
+    photos.forEach((m) => m.color.setScalar(1 - mix * 0.45));
     bulb.material.color.set(mix > 0.5 ? '#FFF3C4' : '#FFE9B0');
     const a = innerWidth / innerHeight,
       wide = innerWidth > 1000,
@@ -463,7 +498,7 @@
       const u = h.userData;
       u.lift += ((h === hot ? 1 : 0) - u.lift) * 0.14;
       const idle = reducedMotion ? 0 : Math.max(0, Math.sin(t * 1.1 + things.indexOf(h) * 1.05)) ** 12 * 0.05;
-      if (u.id === 'contact') mail.position.y = 1.55 + u.lift * 0.35 + idle * 2;
+      if (u.id === 'contact') mail.position.z = 0.45 + u.lift * 0.28 + idle * 2;
       else if (u.id === 'about' || u.id === 'open') h.rotation.z = (u.lift * 0.07 + idle) * Math.sin(t * 7);
       else h.position.y = u.home + u.lift * 0.16 + idle;
       h.scale.setScalar(1 + u.lift * 0.08);

@@ -15,7 +15,6 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -49,6 +48,7 @@
     const look = LOOKS[lookName];
     // document.write makes the browser wait for the styles, so the page never flashes unstyled.
     document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${look.fonts}&display=swap">`);
+    document.write(`<link rel="icon" href="img/icon-${lookName}.svg" type="image/svg+xml">`);
     document.write(look.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join(''));
   </script>
 </head>
