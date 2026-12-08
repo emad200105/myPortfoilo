@@ -18,14 +18,38 @@
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Sans+Bengali:wght@400;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- Choose the portfolio in config.js. -->
+  <!-- Choose the look in config.js. -->
   <script src="config.js"></script>
   <script>
-    const look = window.DESKTOP_MODE ? 'desktop' : 'cinematic';
-    // document.write makes the browser wait for the stylesheet, so the page never flashes unstyled.
-    document.write(`<link rel="stylesheet" href="${look}/style.css">`);
+    const LOOKS = {
+      cinematic: {
+        fonts: 'family=Noto+Sans+Bengali:wght@400;800&family=Space+Grotesk:wght@400;500;700',
+        styles: ['cinematic/style.css'],
+        scripts: ['cinematic/data.js', 'shared/common.js', 'cinematic/script.js'],
+      },
+      desktop: {
+        fonts: 'family=Hind+Siliguri:wght@400;600&family=Space+Grotesk:wght@400;500;700',
+        styles: ['desktop/style.css'],
+        scripts: ['shared/common.js', 'desktop/script.js'],
+      },
+      street: {
+        fonts: 'family=Baloo+Da+2:wght@500;700;800&family=Pixelify+Sans:wght@500;700',
+        styles: ['shared/panels.css', 'street/style.css'],
+        scripts: ['shared/common.js', 'shared/panels.js', 'street/script.js'],
+      },
+      room: {
+        fonts: 'family=Baloo+Da+2:wght@500;700&family=Fredoka:wght@400;500;600',
+        styles: ['shared/panels.css', 'room/style.css'],
+        scripts: ['room/three.min.js', 'room/textures.js', 'shared/common.js', 'shared/panels.js', 'room/script.js'],
+      },
+    };
+    // A misspelled name shows the cinematic look instead of an empty page.
+    const lookName = Object.hasOwn(LOOKS, window.LOOK) ? window.LOOK : 'cinematic';
+    const look = LOOKS[lookName];
+    // document.write makes the browser wait for the styles, so the page never flashes unstyled.
+    document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${look.fonts}&display=swap">`);
+    document.write(look.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join(''));
   </script>
 </head>
 <body>
@@ -234,11 +258,28 @@
     </template>
   </template>
 
+  <!-- ==================== DHAKA STREET (content is in shared/panels.js) ==================== -->
+  <template id="street">
+    <h1>Md. Abu Hasnat, AI researcher and engineer</h1>
+    <canvas id="c" aria-label="A pixel-art Dhaka street at night. Use the buttons to visit each shop."></canvas>
+    <nav aria-label="Shops" id="nav"></nav>
+    <p id="tip"></p>
+    <button type="button" id="go" hidden></button>
+  </template>
+
+  <!-- ==================== 3D ROOM (content is in shared/panels.js) ==================== -->
+  <template id="room">
+    <canvas id="c" aria-label="A 3D room. Use the buttons below to open each part."></canvas>
+    <header class="name">
+    <h1>Md. Abu Hasnat</h1><p>AI researcher and engineer. Welcome to my room: drag to look around, and click anything that moves.</p></header>
+    <button type="button" id="sw"><span>Turn off the sun</span></button>
+    <nav id="list" aria-label="Things in the room"></nav>
+    <div id="tag" aria-hidden="true"></div>
+  </template>
+
   <script>
-    document.body.append(document.getElementById(look).content.cloneNode(true));
-    const scripts = ['shared/common.js', `${look}/script.js`];
-    if (look === 'cinematic') scripts.unshift('cinematic/data.js');
-    document.write(scripts.map((src) => `<script src="${src}"><\/script>`).join(''));
+    document.body.append(document.getElementById(lookName).content.cloneNode(true));
+    document.write(look.scripts.map((src) => `<script src="${src}"><\/script>`).join(''));
 
     // Visitor stats from Vercel Web Analytics, which uses no cookies. Skipped when testing on your computer.
     if (location.protocol === 'https:') {

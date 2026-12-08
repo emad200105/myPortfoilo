@@ -168,8 +168,9 @@ function setupResults(el) {
   show(sets[0]);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  const each = (selector, setup) => document.querySelectorAll(selector).forEach((el) => setup(el));
+// Fills in every widget and link inside an element.
+function setupAll(root) {
+  const each = (selector, setup) => root.querySelectorAll(selector).forEach((el) => setup(el));
   each('[data-chat]', setupChat);
   each('[data-flatten]', (el) => setupFlatten(el));
   each('[data-loss]', setupLossDemo);
@@ -185,4 +186,6 @@ document.addEventListener('DOMContentLoaded', () => {
     a.target = '_blank';
     a.rel = 'noopener';
   });
-});
+}
+
+document.addEventListener('DOMContentLoaded', () => setupAll(document));

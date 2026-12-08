@@ -1,0 +1,156 @@
+/* A toy model of Hasnat's own room, cut open like a doll's house */
+:root {
+  color-scheme: light;
+  --edge: 0;
+  --round: 22px;
+  --paper: #fff8ec;
+  --ink: #2b2233;
+  --text: 'Fredoka', 'Baloo Da 2', sans-serif;
+  --title: 600 22px/1.2 'Fredoka', sans-serif;
+  --head: #1f6f72;
+  --headink: #fff;
+  --link: #b23a1e;
+  --accent: #f2643d;
+  --accentink: #22100a;
+  --btn: 14px;
+  --box: #ffd166;
+  --veil: #2b223366;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #f7b978;
+  color: #2b2233;
+  font:
+    500 18px/1.35 'Fredoka',
+    'Baloo Da 2',
+    sans-serif;
+  transition:
+    background 1s,
+    color 1s;
+}
+body.night {
+  background: #151b33;
+  color: #f4ebdd;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+canvas.hot {
+  cursor: pointer;
+}
+.name {
+  position: fixed;
+  left: clamp(18px, 3vw, 44px);
+  top: clamp(16px, 3vw, 38px);
+  pointer-events: none;
+  max-width: 60vw;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 62px);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.name p {
+  margin: 10px 0 0;
+  max-width: 20em;
+}
+#sw,
+#list button {
+  font: inherit;
+  color: inherit;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 2px solid currentColor;
+  border-radius: 99px;
+  background: #f7b978;
+  cursor: pointer;
+  transition: background 1s;
+}
+.night #sw,
+.night #list button {
+  background: #151b33;
+}
+#sw {
+  position: fixed;
+  right: clamp(18px, 3vw, 44px);
+  top: clamp(16px, 3vw, 38px);
+}
+#sw:hover,
+#list button:hover {
+  background: #2b2233;
+  color: #fff;
+  transition: none;
+}
+.night #sw:hover,
+.night #list button:hover {
+  background: #ffd166;
+  color: #151b33;
+}
+#list {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: clamp(12px, 2.4vw, 28px);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  overflow-x: auto;
+}
+#list button {
+  white-space: nowrap;
+  flex: none;
+}
+#tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #2b2233;
+  color: #fff;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.night #tag {
+  background: #ffd166;
+  color: #151b33;
+}
+:focus-visible {
+  outline: 3px solid #1f6f72;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  #list {
+    justify-content: flex-start;
+  }
+  .name {
+    max-width: none;
+    right: 18px;
+  }
+  .name p {
+    font-size: 16px;
+    max-width: none;
+  }
+  #sw {
+    top: auto;
+    bottom: 76px;
+    right: 14px;
+  }
+}

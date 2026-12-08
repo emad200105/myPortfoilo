@@ -1,0 +1,117 @@
+/* A side-scrolling game set on a wet Dhaka street at night */
+:root {
+  color-scheme: dark;
+  --edge: 3px solid #f6c667;
+  --round: 0;
+  --paper: #10222b;
+  --ink: #f3ebdd;
+  --text: 'Baloo Da 2', sans-serif;
+  --title: 700 24px/1.2 'Pixelify Sans', sans-serif;
+  --head: #f6c667;
+  --headink: #10222b;
+  --link: #7fe3c0;
+  --accent: #ff7a59;
+  --accentink: #1a0e0a;
+  --btn: 0;
+  --box: #f6c667;
+  --veil: #04101699;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #071318;
+  overflow: hidden;
+  color: #f3ebdd;
+  font:
+    500 17px/1.3 'Baloo Da 2',
+    sans-serif;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  overflow-x: auto;
+}
+nav button,
+#go {
+  font:
+    700 17px/1 'Pixelify Sans',
+    sans-serif;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid #f6c667;
+  background: #10222be0;
+  color: #f6c667;
+  cursor: pointer;
+  white-space: nowrap;
+}
+nav button:hover,
+nav [aria-current] {
+  background: #f6c667;
+  color: #10222b;
+}
+#go {
+  position: fixed;
+  left: 50%;
+  bottom: max(26px, 4vh);
+  transform: translateX(-50%);
+  background: #ff7a59;
+  border-color: #ffd9c9;
+  color: #1a0e0a;
+  font-size: 21px;
+  min-height: 54px;
+  padding: 0 24px;
+}
+#go[hidden] {
+  display: none;
+}
+#tip {
+  position: fixed;
+  left: 50%;
+  bottom: max(34px, 5vh);
+  transform: translateX(-50%);
+  margin: 0;
+  background: #10222be0;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  nav {
+    justify-content: flex-start;
+    padding: 8px;
+  }
+  nav button {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+}

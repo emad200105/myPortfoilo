@@ -1,7 +1,9 @@
-// Which portfolio do visitors see?
-//   false = Cinematic (dark, made of lights)
-//   true  = Desktop (blue, with windows you can drag)
-window.DESKTOP_MODE = false;
+// Which portfolio do visitors see? Use one of these names:
+//   cinematic  dark, made of lights
+//   desktop    blue, with windows you can drag
+//   street     pixel-art game on a rainy Dhaka street
+//   room       3D room you can turn around
+window.LOOK = 'cinematic';
 
 // Which CV do visitors get? Use one of the names in the list below.
 window.CV = 'research';
